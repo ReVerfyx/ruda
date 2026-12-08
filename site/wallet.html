@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#10161f">
+<title>Ruda Wallet — RDA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="wallet.css">
+</head>
+<body>
+<div id="boot" class="boot"><div class="boot-mark">R</div><div class="boot-text">Ruda Wallet</div></div>
+
+<section id="onboarding" class="onboarding hidden">
+  <div class="onboard-art"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="onboard-mark">R</div></div>
+  <div class="onboard-copy">
+    <span class="eyebrow">Ruda · RDA</span>
+    <h1>Кошелёк,<br>который у тебя</h1>
+    <p>24 слова создаются на этом устройстве. Ни сервер, ни бот не видят твою seed-фразу. Ключи не покидают браузер.</p>
+    <button class="btn btn-primary wide" id="create-wallet">Создать кошелёк</button>
+    <button class="btn btn-ghost wide" id="import-wallet">Импортировать 24 слова</button>
+    <p class="fine">Горячий кошелёк для повседневных сумм. Для крупных сбережений — отдельное устройство.</p>
+  </div>
+</section>
+
+<div id="app" class="app hidden">
+  <header class="appbar">
+    <button class="brand" data-go="wallet" aria-label="Кошелёк">
+      <span class="brand-mark">R</span>
+      <span><b>Ruda</b><small>RDA wallet</small></span>
+    </button>
+    <div class="appbar-right">
+      <span class="net-pill" id="net-pill"><i></i> mainnet</span>
+      <button class="icon-btn" data-go="settings" aria-label="Настройки">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.78.8 1.43 1.55 1.6H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen" id="screen-wallet">
+      <div class="balance-card">
+        <div class="balance-glow"></div>
+        <div class="balance-top"><span>Всего</span><button class="tiny-btn" id="refresh-btn">Обновить</button></div>
+        <div class="balance"><span id="balance">0</span><small>RDA</small></div>
+        <div class="address-pill"><span id="address-short">R…</span><button id="copy-address" aria-label="Скопировать адрес">Копировать</button></div>
+        <div class="pending hidden" id="pending-note"></div>
+        <div class="balance-actions">
+          <button class="round-action" id="open-send"><span class="ra-icon">↑</span><span>Отправить</span></button>
+          <button class="round-action" id="open-receive"><span class="ra-icon">↓</span><span>Получить</span></button>
+        </div>
+      </div>
+
+      <div class="section-head"><h2>Активы</h2><span class="muted" id="utxo-count"></span></div>
+      <div class="asset-row">
+        <div class="coin"><span class="coin-mark">R</span></div>
+        <div class="asset-main"><b>Ruda</b><small>Основная монета сети</small></div>
+        <div class="asset-amount"><b id="asset-balance">0</b><small>RDA</small></div>
+      </div>
+      <div class="quick-grid two">
+        <button class="quick-card" data-go="mining"><span>Сеть</span><b>Майнинг</b><small>пул и скорость</small></button>
+        <a class="quick-card" href="index.html#downloads"><span>Клиент</span><b>Скачать</b><small>Windows / Linux</small></a>
+      </div>
+      <div class="notice">Seed-фраза хранится только в этом браузере. Транзакции подписываются локально через Ed25519.</div>
+    </section>
+
+    <section class="screen hidden" id="screen-mining">
+      <div class="section-head"><h2>Сеть Ruda</h2><span class="status-dot" id="pool-status">проверка</span></div>
+      <div class="stats-grid">
+        <div class="stat-card"><small>Высота</small><b id="m-height">—</b></div>
+        <div class="stat-card"><small>Сложность</small><b id="m-diff">—</b></div>
+        <div class="stat-card"><small>Хешрейт пула</small><b id="m-hashrate">—</b></div>
+        <div class="stat-card"><small>Блоков найдено</small><b id="m-blocks">—</b></div>
+      </div>
+      <div class="card worker-card">
+        <div class="section-head"><h2>Мой воркер</h2><span class="pill" id="worker-state">не подключён</span></div>
+        <p class="muted">Введи адрес, с которым майнер подключён к пулу. Кошелёк покажет реальные шары и оценку хешрейта.</p>
+        <label class="label" for="worker-address">Адрес воркера</label>
+        <input id="worker-address" class="input mono" placeholder="R…" spellcheck="false">
+        <button class="btn btn-primary wide" id="worker-save">Показать мой воркер</button>
+        <div class="worker-metrics">
+          <div><small>Твой хешрейт</small><b id="m-my-hashrate">—</b></div>
+          <div><small>Шары</small><b id="m-my-shares">—</b></div>
+          <div><small>Подключён</small><b id="m-my-time">—</b></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-head"><h2>Подключить майнер</h2><span class="pill" id="stratum-pill">stratum</span></div>
+        <p class="muted">Скачай RudaMiner для Windows или Linux. SHA-256d, Stratum v1, без установки.</p>
+        <div class="code-row"><code id="stratum-host">—</code><button class="tiny-btn" data-copy="stratum-host">Копировать</button></div>
+        <div class="code-block" id="mine-cmd">—</div>
+        <button class="btn btn-ghost wide" data-copy="mine-cmd">Скопировать команду</button>
+        <a class="btn btn-primary wide" href="index.html#downloads">Скачать RudaMiner</a>
+        <p class="fine">Общий пул (PPLNS): награда распределяется по шарам после 100 подтверждений.</p>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="screen-settings">
+      <div class="section-head"><h2>Настройки</h2></div>
+      <div class="card">
+        <h3>Кошелёк</h3>
+        <div class="kv"><span>Адрес</span><code class="mono" id="settings-address">—</code></div>
+        <div class="kv"><span>Сеть</span><b id="settings-network">mainnet</b></div>
+        <div class="kv"><span>Комиссия</span><b id="settings-fee">0.0001 RDA</b></div>
+        <button class="btn btn-ghost wide" id="export-seed">Показать 24 слова</button>
+        <button class="btn btn-ghost wide" id="import-seed">Импортировать другую фразу</button>
+      </div>
+      <div class="card">
+        <h3>Безопасность</h3>
+        <p class="muted">Seed-фраза — доступ ко всем монетам. Не отправляй её никому, включая «поддержку». Она хранится в localStorage этого браузера.</p>
+        <button class="btn danger wide" id="reset-wallet">Удалить кошелёк с устройства</button>
+      </div>
+      <div class="card links">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="miniapp/" target="_blank" rel="noopener">Telegram Mini App</a>
+        <a href="index.html">О Ruda</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar three">
+    <button class="tab active" data-go="wallet"><svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-8Z"/><path d="M3 8h16"/><path d="M16 13.5h.01"/></svg><span>Кошелёк</span></button>
+    <button class="tab" data-go="mining"><svg viewBox="0 0 24 24"><path d="M4 20V9"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20V7"/></svg><span>Майнинг</span></button>
+    <button class="tab" data-go="settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.2.78.8 1.43 1.55 1.6H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg><span>Ещё</span></button>
+  </nav>
+</div>
+
+<div class="modal hidden" id="modal-send">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Отправить RDA</h2><button class="icon-btn" data-close>×</button></div>
+    <label class="label" for="send-to">Адрес получателя</label>
+    <input id="send-to" class="input mono" placeholder="R…" spellcheck="false" autocomplete="off">
+    <label class="label" for="send-amount">Сумма</label>
+    <div class="amount-input"><input id="send-amount" inputmode="decimal" placeholder="0"><span>RDA</span></div>
+    <div class="hint-row"><span>Доступно: <b id="send-available">0</b> RDA</span><span>Комиссия: <b id="send-fee">0.0001</b> RDA</span></div>
+    <button class="btn btn-primary wide" id="send-submit">Подписать и отправить</button>
+    <div class="result hidden" id="send-result"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-receive">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Получить RDA</h2><button class="icon-btn" data-close>×</button></div>
+    <p class="muted">Только сеть Ruda (mainnet). Адрес принадлежит этому браузеру.</p>
+    <div class="receive-address mono" id="receive-address">—</div>
+    <button class="btn btn-primary wide" id="receive-copy">Скопировать адрес</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-seed">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Seed-фраза</h2><button class="icon-btn" data-close>×</button></div>
+    <p class="muted">24 слова. Никому не показывай: любой, кто их увидит, заберёт все монеты.</p>
+    <div class="seed-grid" id="seed-words"></div>
+    <div class="warning-box">Запиши на бумаге. Не храни скриншот в облаке и не отправляй в чат.</div>
+    <div class="row-btns"><button class="btn btn-ghost" id="seed-copy">Копировать</button><button class="btn btn-primary" data-close>Я сохранил</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal-import">
+  <div class="sheet">
+    <div class="sheet-head"><h2>Импорт</h2><button class="icon-btn" data-close>×</button></div>
+    <p class="muted">Вставь 24 слова через пробел. Старый hex/base64 seed тоже принимается.</p>
+    <textarea id="import-value" class="input mono" rows="5" placeholder="word1 word2 … word24" spellcheck="false"></textarea>
+    <button class="btn btn-primary wide" id="import-submit">Импортировать</button>
+    <div class="result hidden" id="import-result"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+<script src="nacl-fast.min.js"></script>
+<script src="bip39-words.js"></script>
+<script src="ruda-core.js"></script>
+<script src="wallet.js"></script>
+</body>
+</html>

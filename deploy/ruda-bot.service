@@ -1,0 +1,21 @@
+[Unit]
+Description=Ruda Telegram bot and Mini App API
+After=network-online.target ruda-node.service
+Wants=network-online.target
+
+[Service]
+User=ruda
+Group=ruda
+WorkingDirectory=/opt/ruda
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/ruda/tg/bot.py /etc/ruda/bot.env
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ruda
+
+[Install]
+WantedBy=multi-user.target

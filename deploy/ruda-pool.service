@@ -1,0 +1,21 @@
+[Unit]
+Description=Ruda Stratum pool
+After=network-online.target ruda-node.service
+Wants=network-online.target
+Requires=ruda-node.service
+
+[Service]
+User=ruda
+Group=ruda
+ExecStart=/opt/ruda/bin/rudapool -rpc http://127.0.0.1:9332 -token-file /var/lib/ruda/mainnet/rpc.token -listen 0.0.0.0:3333 -stats 127.0.0.1:3334
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ruda
+
+[Install]
+WantedBy=multi-user.target

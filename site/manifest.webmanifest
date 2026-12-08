@@ -1,0 +1,13 @@
+{
+  "name": "Ruda Wallet",
+  "short_name": "Ruda",
+  "description": "Некастодиальный кошелёк Ruda (RDA) с seed-фразой из 24 слов и майнинг-панелью.",
+  "start_url": "./wallet.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070d17",
+  "theme_color": "#0b1220",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

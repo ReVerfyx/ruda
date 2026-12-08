@@ -1,0 +1,17 @@
+bin/
+dist/
+*.db
+*.db-wal
+*.db-shm
+*.log
+rpc.token
+wallet.json
+chain.db
+tg/config.env
+tg/__pycache__/
+*.pyc
+secrets/
+
+tg/nft_data/
+_*test*
+HANDOFF.md

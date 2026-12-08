@@ -1,0 +1,20 @@
+[Unit]
+Description=Ruda node (mainnet)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ruda
+Group=ruda
+ExecStart=/opt/ruda/bin/rudad -datadir /var/lib/ruda/mainnet
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ruda
+
+[Install]
+WantedBy=multi-user.target

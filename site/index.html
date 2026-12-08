@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruda — своя сеть, свой кошелёк, своя руда</title>
+<meta name="description" content="Ruda (RDA) — независимая сеть с SHA-256d майнингом, некастодиальным веб-кошельком, Telegram Mini App и Stratum-пулом.">
+<meta property="og:title" content="Ruda — своя сеть, свой кошелёк">
+<meta property="og:description" content="Майнинг, некастодиальный кошелёк с 24 словами и Telegram Mini App. Mainnet уже работает.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="index.html"><span class="logo-mark">R</span><span class="logo-text">Ruda</span></a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#network">Сеть</a>
+      <a href="#wallet">Кошелёк</a>
+      <a href="#mining">Майнинг</a>
+      <a href="#downloads">Скачать</a>
+      <a href="#economics">Экономика</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-small btn-ghost" href="miniapp/" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-small" href="wallet.html">Открыть кошелёк</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="badge"><i></i> mainnet работает · Stratum онлайн</span>
+        <h1>Своя сеть.<br>Свой кошелёк.<br><span>Своя руда.</span></h1>
+        <p class="lead">Ruda — независимая криптовалюта с собственным блокчейном, SHA-256d майнингом и кошельком, который подписывает транзакции прямо в браузере. Без ICO и обещаний: код, сеть и математика.</p>
+        <div class="hero-actions">
+          <a class="btn" href="wallet.html">Создать кошелёк</a>
+          <a class="btn btn-ghost" href="#mining">Начать майнить</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>21 000</b><span>RDA всего</span></div>
+          <div><b>SHA-256d</b><span>Proof of Work</span></div>
+          <div><b>100</b><span>блоков до выплаты</span></div>
+          <div><b>0.0001</b><span>RDA комиссия</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-top"><span class="phone-dot"></span><span>Ruda Wallet</span></div>
+          <div class="phone-balance"><small>Награда за блок</small><b>0.045 <em>RDA</em></b></div>
+          <div class="phone-addr">Ra7sAgUK…pRhD5b3</div>
+          <div class="phone-actions"><span>Отправить</span><span>Получить</span></div>
+          <div class="phone-asset"><i>R</i><span><b>Ruda</b><small>основная монета</small></span><b>+4 блок</b></div>
+          <div class="phone-bar"></div>
+        </div>
+        <div class="float-card fc-a"><b>Stratum</b><span>:3333 · онлайн</span></div>
+        <div class="float-card fc-b"><b>RudaMiner</b><span>Windows · Linux</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="network" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Сеть</span>
+        <h2>Не токен поверх чужой цепи.<br>Полноценный блокчейн.</h2>
+        <p>Собственные блоки, UTXO, mempool, пересчёт сложности, P2P и реорганизации. Нода и кошелёк — в одном репозитории.</p>
+      </div>
+      <div class="grid cards">
+        <article class="card"><span class="card-icon">01</span><h3>Свой консенсус</h3><p>Двойной SHA-256, little-endian target, сложность каждые 2016 блоков. Нода проверяет каждую транзакцию и подпись Ed25519.</p></article>
+        <article class="card"><span class="card-icon">02</span><h3>Честная эмиссия</h3><p>0.05 RDA за блок, халвинг каждые 210 000 блоков. 90% майнеру, 10% фонду сообщества. Максимум 21 021 RDA — дефицит как у Bitcoin.</p></article>
+        <article class="card"><span class="card-icon">03</span><h3>P2P и Stratum</h3><p>Нода синхронизируется с пирами, пул принимает SHA-256d воркеры по Stratum v1. Shared-пул: PPLNS-леджер, выплата на твой адрес после 100 подтверждений.</p></article>
+        <article class="card"><span class="card-icon">04</span><h3>Публичный RPC</h3><p>Кошелёк получает UTXO и отправляет подписанные транзакции через API. Ключи не уходят на сервер.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallet" class="section alt">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">Кошелёк</span>
+        <h2>Похож на Tonkeeper.<br>Работает на Ruda.</h2>
+        <p class="section-p">Некастодиальный PWA: seed создаётся на устройстве, подпись Ed25519 — в браузере. Отправка, получение, баланс и майнинг-панель в одном приложении. 24 слова — только у тебя.</p>
+        <ul class="checks">
+          <li>Ключи в localStorage, не на сервере</li>
+          <li>Реальные UTXO и комиссия из параметров сети</li>
+          <li>Майнинг-экран со статистикой пула и твоего воркера</li>
+          <li>Устанавливается на телефон как PWA</li>
+        </ul>
+        <div class="hero-actions"><a class="btn" href="wallet.html">Открыть веб-кошелёк</a><a class="btn btn-ghost" href="miniapp/">Mini App</a></div>
+      </div>
+      <div class="wallet-preview">
+        <div class="wp-head"><span class="wp-dot"></span><b>Ruda</b><span class="wp-net">mainnet</span></div>
+        <div class="wp-balance"><small>Всего</small><b>1 250 <em>RDA</em></b><span>Ra2Eu…C5q</span></div>
+        <div class="wp-grid"><div>Отправить</div><div>Получить</div></div>
+        <div class="wp-row"><i>R</i><span><b>Ruda</b><small>RDA</small></span><b>1 250</b></div>
+        <div class="wp-row"><i>W</i><span><b>RudaMiner</b><small>Windows / Linux</small></span><b>v1.0</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mining" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Майнинг</span><h2>Подключи воркер за минуту</h2><p>Пул работает на <code>pool.ruda.work.gd:3333</code>. Скачай RudaMiner для Windows или Linux — SHA-256d, Stratum v1, без установки.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step-num">01</span><h3>Получи адрес</h3><p>Создай кошелёк в браузере или возьми адрес из вывода Telegram-бота.</p></article>
+        <article class="step"><span class="step-num">02</span><h3>Запусти RudaMiner</h3><pre><code>curl -fsSL https://raw.githubusercontent.com/ReVerfyx/ruda/main/install.sh | bash -s -- -u R... -t 4</code></pre><a class="step-link" href="#downloads">Скачать клиент →</a></article>
+        <article class="step"><span class="step-num">03</span><h3>Смотри статистику</h3><p>Открой экран «Майнинг» в кошельке: высота, сложность, хешрейт пула, шары и время в сети.</p></article>
+      </div>
+      <p class="fine">Награда за блок уходит на адрес воркера после 100 подтверждений. Это solo-пул, не PPLNS. GPU-тест на реальном железе не проводился.</p>
+    </div>
+  </section>
+
+  <section id="downloads" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">RudaMiner</span>
+        <h2>Майни где угодно.<br>Windows и Linux.</h2>
+        <p>Один бинарник, без зависимостей. Или одна команда — установка, проверка SHA-256 и запуск майнинга.</p>
+      </div>
+      <div class="download-grid">
+        <article class="download-card">
+          <div class="os-icon win">Win</div>
+          <div class="download-main">
+            <h3>Windows 10/11 · x64</h3>
+            <p>Скачай zip, распакуй и запусти PowerShell в папке.</p>
+            <div class="download-actions">
+              <a class="btn" href="downloads/ruda-miner-windows-amd64.zip" download>Скачать .zip</a>
+              <a class="mini-link" href="downloads/ruda-miner-windows-amd64.exe" download>.exe</a>
+            </div>
+            <span class="file-meta">2.6 MB · SHA-256 7806f583…fcb9fc1e49</span>
+          </div>
+        </article>
+        <article class="download-card">
+          <div class="os-icon lin">Lx</div>
+          <div class="download-main">
+            <h3>Linux · x64</h3>
+            <p>tar.gz с готовым бинарником. Для ARM — отдельная сборка.</p>
+            <div class="download-actions">
+              <a class="btn" href="downloads/ruda-miner-linux-amd64.tar.gz" download>Скачать .tar.gz</a>
+              <a class="mini-link" href="downloads/ruda-miner-linux-arm64.tar.gz" download>ARM64</a>
+            </div>
+            <span class="file-meta">2.4 MB · SHA-256 1e192aa5…5b82cd13</span>
+          </div>
+        </article>
+      </div>
+      <div class="download-help">
+        <div>
+          <span class="kicker">Быстрый старт</span>
+          <h3>Одна команда до первой шары</h3>
+          <p class="muted">Linux/macOS. Адрес — из кошелька; выплаты после 100 подтверждений. Пул: <code>pool.ruda.work.gd:3333</code>.</p>
+        </div>
+        <div class="download-code">
+          <pre><code>curl -fsSL https://raw.githubusercontent.com/ReVerfyx/ruda/main/install.sh | bash -s -- -u R... -t 4</code></pre>
+          <div class="download-links"><a href="downloads/README.txt">README.txt</a><a href="downloads/SHA256SUMS.txt">SHA-256</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="economics" class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="kicker">Экономика</span><h2>Прозрачные числа</h2><p>В genesis заложен публичный резерв фонда 21 RDA; ещё 10% каждой награды идёт в фонд. Максимум 21 021 RDA, адрес казны открыт, скрытых локов нет.</p></div>
+      <div class="econ">
+        <div class="econ-card"><b>0.05</b><span>RDA за блок</span></div>
+        <div class="econ-card"><b>210 000</b><span>блоков до халвинга</span></div>
+        <div class="econ-card"><b>10%</b><span>фонд сообщества</span></div>
+        <div class="econ-card"><b>21k</b><span>максимум RDA</span></div>
+      </div>
+      <div class="roadmap">
+        <div class="road done"><span>Этап 1</span><b>Нода, кошелёк, P2P</b></div>
+        <div class="road done"><span>Этап 2</span><b>Telegram-бот и мини-апп</b></div>
+        <div class="road done"><span>Этап 3</span><b>Пул и RudaMiner для Win/Linux</b></div>
+        <div class="road done"><span>Этап 4</span><b>Кошелёк с 24 словами</b></div>
+        <div class="road"><span>Этап 5</span><b>Листинги, обменники, сообщество</b></div>
+      </div>
+      <p class="fine">Ruda — экспериментальный проект. Цена не задаётся кодом: она появляется только на торгах, если биржа или обменник добавит RDA. Это не инвестиционный совет.</p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta-inner">
+      <h2>Твоя руда уже в сети</h2>
+      <p>Создай кошелёк, подключи майнер или зайди в Telegram Mini App.</p>
+      <div class="hero-actions center"><a class="btn" href="wallet.html">Создать кошелёк</a><a class="btn btn-ghost" href="miniapp/">Открыть Mini App</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="logo"><span class="logo-mark small">R</span><span class="logo-text">Ruda</span></div>
+    <div class="footer-links"><a href="wallet.html">Кошелёк</a><a href="privacy.html">Конфиденциальность</a><a href="miniapp/">Mini App</a><a href="#mining">Майнинг</a><a href="#downloads">Скачать</a></div>
+    <p class="footer-note">Экспериментальная криптовалюта. Не инвестиционный совет. <span id="year"></span></p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
